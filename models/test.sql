@@ -1,1 +1,12 @@
-select * from {{ source('demo', 'bike') }} limit 10;
+
+with cte as (
+select
+distinct(date(time)) as dateweather
+from {{ source('demo', 'weather') }}
+
+
+)
+
+select dateweather from cte
+
+order by dateweather desc
