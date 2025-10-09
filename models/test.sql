@@ -1,12 +1,10 @@
+with
+    cte as (
+        select distinct (date(time)) as dateweather from {{ source("demo", "weather") }}
 
-with cte as (
-select
-distinct(date(time)) as dateweather
-from {{ source('demo', 'weather') }}
+    )
 
-
-)
-
-select dateweather from cte
+select dateweather
+from cte
 
 order by dateweather desc
